@@ -68,6 +68,7 @@ export RETAIN_MONTHLY=${RETAIN_MONTHLY:-24}
 export TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-""}
 export TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-""}
 export SSH_KEY_PATH=${SSH_KEY_PATH:-"/home/backupuser/.ssh/ssh-key"}
+export DELETION_NOTIFICATION_INTERVAL=${DELETION_NOTIFICATION_INTERVAL:-14}
 
 log_info "Starting backup container setup..."
 
@@ -183,6 +184,7 @@ BACKUP_SOURCES=${BACKUP_SOURCES:-/etc,/home}
 TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-24}
 TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-24}
 SSH_KEY_PATH=${SSH_KEY_PATH:-"/home/backupuser/.ssh/ssh-key"}
+DELETION_NOTIFICATION_INTERVAL=$DELETION_NOTIFICATION_INTERVAL
 
 # Backup schedules
 $CRON_10MIN /usr/bin/python3 /usr/local/bin/backup_script.py >> /backup/logs/cron.log 2>&1

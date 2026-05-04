@@ -58,7 +58,7 @@ CONFIG = {
     'telegram_chat_id': os.environ['TELEGRAM_CHAT_ID'],      # Your chat ID or group chat ID
 
     # Interval since last "Deletion Report" (days)
-    'deletion_notification_interval': 14,
+    'deletion_notification_interval': int(os.environ.get('DELETION_NOTIFICATION_INTERVAL', 14)),
 }
 
 # ============================================================================
