@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  backup-vps1:
+    image: max1r/rsnapshot-ssh-telegram:0.1
+    container_name: backup-vps1
+    restart: unless-stopped
+    volumes:
+      # for now, key can't be mounted read-only (:ro) bc. entrypoint.sh tries to run chmod which fails
+      - /path/to/ssh/key/foo.key:/home/backupuser/.ssh/ssh-key:ro
+      - /path/to/backup/to/backup-vps-a1/backup:/backup
+    environment:
+      # User/Group/Timezone
+      - UID=1000
+      - GID=1000
+      - TZ=Europe/Berlin
+      
+      # VPS Connection
+      - VPS_HOST=<ip-of-vps>
+      - VPS_PORT=<ssh-port-of-vps>
+      - VPS_USER=<user-of-vps>
+      - VPS_SSH_FINGERPRINT=<ssh-fingerprint-of-vps>
+      - VPS_NAME=backup-vps1
+      
+      # Telegram
+      - TELEGRAM_BOT_TOKEN=<telegram-bot-token>
+      - TELEGRAM_CHAT_ID=<telegram-chat-id>
+      
+      # Backup sources (comma-separated, defaults shown)
+      - BACKUP_SOURCES=/appdata
+      
+      # ssh key location (default shown):
+      - SSH_KEY_PATH=/home/backupuser/.ssh/ssh-key
+      
+      # Retention policy (optional, defaults shown)
+      - RETAIN_10MIN=144
+      - RETAIN_HOURLY=168
+      - RETAIN_DAILY=90
+      - RETAIN_WEEKLY=52
+      - RETAIN_MONTHLY=24
+      
+      # Cron schedules (optional, defaults shown)
+      - CRON_10MIN=*/10 * * * *
+      - CRON_HOURLY=0 * * * *
+      - CRON_DAILY=30 3 * * *
+      - CRON_WEEKLY=0 4 * * 0
+      - CRON_MONTHLY=30 4 1 * *
